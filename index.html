@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <script type="text/javascript">
+  google.charts.load('current', {'packages':['corechart']});
+  google.charts.setOnLoadCallback(drawPieChart);
+
+  function drawPieChart() {
+    var data = google.visualization.arrayToDataTable([
+      ['Task', 'Value'],
+      ['Product A', 45],
+      ['Product B', 25],
+      ['Product C', 15],
+      ['Product D', 15]
+    ]);
+
+    var options = {
+      backgroundColor: '#21222D',
+      legend: {
+        position: 'bottom',
+        textStyle: { color: 'white' }
+      },
+      pieHole: 0.5,   // 👈 Donut chart
+      chartArea: {
+        width: '90%',
+        height: '80%'
+      },
+      colors: ['#A9DFD8', '#FCB859', '#28AEF3', '#F2C8ED']
+    };
+
+    var chart = new google.visualization.PieChart(
+      document.getElementById('piechart')
+    );
+
+    chart.draw(data, options);
+  }
+
+  // responsive redraw
+  window.addEventListener('resize', drawPieChart);
+</script>
+
+  <title>Admin Dashboard</title>
+</head>
+
+<body>
+
+  <div class="grid-container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+      <div class="leftcolor">
+        <div class="red"></div>
+        <div class="yellow"></div>
+        <div class="green"></div>
+      </div>
+
+      <ul class="leftlist">
+        <li id="Dashboard">
+          <span><i class="fa-solid fa-house"></i></span>Dashboard
+        </li>
+        <li>
+          <span><i class="fa-solid fa-circle-user" id="profileicon"></i></span>Profile
+        </li>
+        <li>
+          <span><i class="fa-solid fa-chart-simple" id="Leaderboard"></i></span>Leaderboard
+        </li>
+        <li>
+          <span><i class="fa-solid fa-cart-shopping" id="Order"></i></span>Order
+        </li>
+        <li>
+          <span><i class="fa-solid fa-bag-shopping" id="Product"></i></span>Product
+        </li>
+        <li>
+          <span><i class="fa-solid fa-chart-column" id="Sales"></i></span>Sales Report
+        </li>
+        <li>
+          <span><i class="fa-regular fa-message"></i></span>Message
+        </li>
+        <li>
+          <span><i class="fa-solid fa-gear" id="Settings"></i></span>Settings
+        </li>
+        <li>
+          <span><i class="fa-regular fa-star"></i></span>Favourite
+        </li>
+        <li>
+          <span><i class="fa-solid fa-clock-rotate-left" id="History"></i></span>History
+        </li>
+        <li>
+          <span><i class="fa-solid fa-arrow-right-from-bracket" id="Signout"></i></span>Signout
+        </li>
+      </ul>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="top">
+      <div class="search">
+        <div class="searchbox">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            class="inputb"
+            type="search"
+            placeholder="Search Here......"
+          >
+        </div>
+      </div>
+
+      <div class="profile">
+        <div class="circle1">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+
+        <div class="circle2">
+          <img src="Profile.png" alt="" class="profileimage">
+        </div>
+
+        <div class="circle3">
+          <i class="fa-solid fa-angle-down"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY SECTION -->
+    <div class="body">
+
+      <div class="topbody">
+
+        <!-- LEFT SALES BOX -->
+        <div class="topbodyleft">
+          <div class="topbodyleftmiddle">
+
+            <div class="heading">
+              <h2>Today’s Sales</h2>
+              <p>Sales Summary</p>
+            </div>
+
+            <div class="columall">
+
+              <div class="colum1">
+                <div>
+                  <img src="Group@4x.png" alt="Logo" class="logo1">
+                  <h2>$5k</h2>
+                  <h3 class="head2">Total Sales</h3>
+                  <p class="lasthead">+10% from yesterday</p>
+                </div>
+              </div>
+
+              <div class="colum2">
+                <div>
+                  <img src="Group.png" alt="Logo" class="logo1">
+                  <h2>5000</h2>
+                  <h3 class="head2">Total Order</h3>
+                  <p class="lasthead2">8% from yesterday</p>
+                </div>
+              </div>
+
+              <div class="colum4">
+                <div>
+                  <img src="Vector.png" alt="Logo" class="logo1">
+                  <h2>9</h2>
+                  <h3 class="head2">Product Sold</h3>
+                  <p class="lasthead3">+2% from yesterday</p>
+                </div>
+              </div>
+
+              <div class="colum5">
+                <div>
+                  <img src="Group (1).png" alt="Logo" class="logo1">
+                  <h2>12</h2>
+                  <h3 class="head4">New Customer</h3>
+                  <p class="lasthead4">+3% from yesterday</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT CHART BOX -->
+        <div class="topbodyright">
+          <div class="topbodyrightmiddle">
+
+            <h1 class="righthead">Level</h1>
+
+            <div class="mainchartdiv">
+              <div class="chartdiv">
+                <div class="chart">
+
+                  <div class="col">
+                    <div class="outer"></div>
+                    <div class="inner inner1"></div>
+                  </div>
+
+                  <div class="col">
+                    <div class="outer"></div>
+                    <div class="inner inner2"></div>
+                  </div>
+
+                  <div class="col">
+                    <div class="outer"></div>
+                    <div class="inner inner3"></div>
+                  </div>
+
+                  <div class="col">
+                    <div class="outer"></div>
+                    <div class="inner inner4"></div>
+                  </div>
+
+                  <div class="col">
+                    <div class="outer"></div>
+                    <div class="inner inner5"></div>
+                  </div>
+
+                  <div class="col">
+                    <div class="outer"></div>
+                    <div class="inner inner6"></div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="chartbottom">
+                <div class="chartbottommiddle">
+
+                  <div class="chartbottommiddleleft">
+                    <div class="chra"></div>
+                    <h3 class="chratit">Volume</h3>
+                  </div>
+
+                  <div class="chartbottommiddleright">
+                    <div class="chrariht"></div>
+                    <h3 class="chratitr">Service</h3>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MIDDLE BODY -->
+      <div class="middlebodysection">
+
+        <!-- LEFT -->
+        <div class="middlebodysectionleft">
+          <div class="middlesectionmiddle">
+
+            <h1 class="midtitle">Top Products</h1>
+
+            <ul class="productlist">
+              <li>
+                <h3>#</h3>
+                <h3>Name</h3>
+                <h3>Popularity</h3>
+                <h3>Sales</h3>
+              </li>
+
+              <li>
+                <h4>01</h4>
+                <h4>Home Decore Range</h4>
+                <div class="bar1"><span style="width:46%"></span></div>
+                <div class="salen1">46%</div>
+              </li>
+
+              <li>
+                <h4>02</h4>
+                <h4>Disney Princess Dress</h4>
+                <div class="bar2"><span style="width:17%"></span></div>
+                <div class="salen2">17%</div>
+              </li>
+
+              <li>
+                <h4>03</h4>
+                <h4>Bathroom Essentials</h4>
+                <div class="bar3"><span style="width:19%"></span></div>
+                <div class="salen3">19%</div>
+              </li>
+
+              <li style="border-bottom: hidden;">
+                <h4>04</h4>
+                <h4>Apple Smartwatch</h4>
+                <div class="bar4"><span style="width:29%"></span></div>
+                <div class="salen4">29%</div>
+              </li>
+            </ul>
+
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="middlebodysectionright">
+          <div class="middlebodysectionrightmiddle">
+            <h1 class="rightheading">Customer Fulfilment</h1>
+            <div class="rightchart">
+              <div id="piechart" style="width:100%; height:250px;"></div>
+            </div>
+            <div class="rightchartbottom">
+              <div class="rightrights">
+                <!-- top -->
+                 <div class="toprightsa">
+                  <div class="toprightsacircle"></div>
+                  <h4 class="headsss">Last Month</h4>
+                 </div>
+                 <h4 class="amount">$4,087</h4>
+              </div>
+              <div class="rightmiddleside"></div>
+              <div class="rightsideleft">
+                 <div class="toprightsa">
+                  <div class="toprightsacircle"></div>
+                  <h4 class="headsss">Last Month</h4>
+                 </div>
+                 <h4 class="amount">$5587</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
